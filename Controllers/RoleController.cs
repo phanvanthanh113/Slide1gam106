@@ -7,43 +7,86 @@ namespace WebApplication1.Controllers
 {
     public class RoleController : Controller
     {
-        // GET: RoleController
-        private ApplicationDbContext _context;
+        private readonly ApplicationDbContext _context;
+
         public RoleController(ApplicationDbContext context)
         {
             _context = context;
         }
-        public ActionResult Index()
+
+        // GET: /Role
+        public async Task<IActionResult> Index()
         {
-            var roles = _context.Roles.ToList();
+            var roles = await _context.Roles.ToListAsync();
             return View(roles);
         }
-        public ActionResult Create()
+
+        // GET: /Role/Create
+        public IActionResult Create()
         {
             return View();
         }
+
+        // POST: /Role/Create
         [HttpPost]
         public async Task<IActionResult> Create(CreateRoleRequest request)
         {
-            if (ModelState.IsValid)
-            {
-                if (await _context.Roles.AnyAsync(r => r.Name == request.RoleName))
-                {
-                    ModelState.AddModelError(string.Empty, "Role with the same name already exists.");
-                    return View(request);
-                }
+            if (!ModelState.IsValid)
+                return View(request);
 
-                var role = new Models.Role
-                {
-                    Name = request.RoleName
-                };
+            var role = new Role { Name = request.RoleName };
+            _context.Roles.Add(role);
+            await _context.SaveChangesAsync();
 
-                _context.Roles.Add(role);
-                await _context.SaveChangesAsync();
-                return RedirectToAction("Index");
-            }
-            return View(request);
+            return RedirectToAction("Index");
         }
 
+        // GET: /Role/Edit/1
+        public async Task<IActionResult> Edit(int id)
+        {
+            var role = await _context.Roles.FindAsync(id);
+            if (role == null)
+                return NotFound();
+
+            return View(role);
+        }
+
+        // POST: /Role/Edit/1
+        [HttpPost]
+        public async Task<IActionResult> Edit(int id, Role model)
+        {
+            var role = await _context.Roles.FindAsync(id);
+            if (role == null)
+                return NotFound();
+
+            role.Name = model.Name;
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction("Index");
+        }
+
+        // GET: /Role/Delete/1
+        public async Task<IActionResult> Delete(int id)
+        {
+            var role = await _context.Roles.FindAsync(id);
+            if (role == null)
+                return NotFound();
+
+            return View(role);
+        }
+
+        // POST: /Role/Delete/1
+        [HttpPost]
+        public async Task<IActionResult> DeleteConfirmed(int id)
+        {
+            var role = await _context.Roles.FindAsync(id);
+            if (role == null)
+                return NotFound();
+
+            _context.Roles.Remove(role);
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction("Index");
+        }
     }
 }

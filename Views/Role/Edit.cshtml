@@ -1,0 +1,17 @@
+@model WebApplication1.Models.Role
+@{
+    ViewData["Title"] = "Edit Role";
+}
+<h2>@ViewData["Title"]</h2>
+
+<!-- post to same Edit action with id in route -->
+<form asp-action="Edit" asp-route-id="@Model.roleId" method="post">
+    <div class="form-group">
+        <label asp-for="Name">Role Name</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-3">Save</button>
+    <a asp-action="Index" class="btn btn-secondary mt-3">Back</a>
+</form>

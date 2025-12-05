@@ -1,0 +1,40 @@
+@model List<WebApplication1.Models.User>
+
+@{
+    ViewData["Title"] = "User List";
+}
+
+<h2>User List</h2>
+
+<a href="/UserMvc/Create" class="btn btn-success">Create User</a>
+
+<table class="table table-striped mt-3">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Region</th>
+            <th>Role</th>
+            <th>Avatar</th>
+            <th>OTP</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(var u in Model)
+        {
+            <tr>
+                <td>@u.userId</td>
+                <td>@u.username</td>
+                <td>@u.region?.Name</td>
+                <td>@u.role?.Name</td>
+                <td><img src="@u.linkAvatar" width="50" /></td>
+                <td>@u.otp</td>
+                <td>
+                    <a class="btn btn-warning btn-sm" href="/UserMvc/Edit/@u.userId">Edit</a>
+                    <a class="btn btn-danger btn-sm" href="/UserMvc/Delete/@u.userId">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

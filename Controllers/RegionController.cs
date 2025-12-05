@@ -1,78 +1,91 @@
-using Microsoft.AspNetCore.Authentication.Cookies;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata.Internal;
-using Org.BouncyCastle.Asn1.Iana;
 using WebApplication1.Data;
 using WebApplication1.Models;
 
 namespace WebApplication1.Controllers
 {
-    [Route("[controller]")]
     public class RegionController : Controller
     {
         private readonly ApplicationDbContext _context;
+
         public RegionController(ApplicationDbContext context)
         {
             _context = context;
         }
-        
-        [HttpGet("index")]
+
+        // GET: /Region
         public async Task<IActionResult> Index()
         {
-            var regions = await _context.Regions.ToListAsync();
-            return View(regions);
+            return View(await _context.Regions.ToListAsync());
         }
 
-        [HttpGet("create")]
-        public async Task<IActionResult> Create()
+        // GET: /Region/Create
+        public IActionResult Create()
         {
             return View();
         }
-        [HttpPost("create")]
+
+        // POST: /Region/Create
+        [HttpPost]
         public async Task<IActionResult> Create(CreateRegionRequest request)
         {
-            if (ModelState.IsValid)
-            {
-                if (await _context.Regions.AnyAsync(r => r.Name == request.Name))
-                {
-                    ModelState.AddModelError(string.Empty, "Region with the same name already exists.");
-                    return View(request);
-                }
+            if (!ModelState.IsValid)
+                return View(request);
 
-                var region = new Models.Region
-                {
-                    Name = request.Name
-                };
+            var region = new Region { Name = request.Name };
+            _context.Regions.Add(region);
+            await _context.SaveChangesAsync();
 
-                _context.Regions.Add(region);
-                await _context.SaveChangesAsync();
-                return RedirectToAction("Index");
-            }
-            return View(request);
+            return RedirectToAction("Index");
         }
-        [HttpGet("delete")]
-        public async Task<IActionResult> Delete()
+
+        // GET: /Region/Edit/1
+        public async Task<IActionResult> Edit(int id)
         {
-            var regions = await _context.Regions.ToListAsync();
-            return View(regions);
+            var region = await _context.Regions.FindAsync(id);
+            if (region == null)
+                return NotFound();
+
+            return View(region);
         }
 
-        [HttpPost("delete/{id}")]
+        // POST: /Region/Edit/1
+        [HttpPost]
+        public async Task<IActionResult> Edit(int id, Region request)
+        {
+            var region = await _context.Regions.FindAsync(id);
+            if (region == null)
+                return NotFound();
+
+            region.Name = request.Name;
+
+            await _context.SaveChangesAsync();
+            return RedirectToAction("Index");
+        }
+
+        // GET: /Region/Delete/1
+        public async Task<IActionResult> Delete(int id)
+        {
+            var region = await _context.Regions.FindAsync(id);
+            if (region == null)
+                return NotFound();
+
+            return View(region);
+        }
+
+        // POST: /Region/Delete/1
+        [HttpPost]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var region = await _context.Regions.FindAsync(id);
             if (region == null)
-            {
                 return NotFound();
-            }
-            
+
             _context.Regions.Remove(region);
             await _context.SaveChangesAsync();
-            return RedirectToAction("Delete");
+
+            return RedirectToAction("Index");
         }
     }
-
 }
-

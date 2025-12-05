@@ -1,0 +1,26 @@
+@model WebApplication1.Models.User
+
+<h2>Edit User</h2>
+
+<form method="post">
+
+    <input type="hidden" asp-for="userId" />
+
+    <label>Username</label>
+    <input asp-for="username" class="form-control" />
+
+    <label>Region</label>
+    <select asp-for="regionId" class="form-control" asp-items="ViewBag.RegionList"></select>
+
+    <label>Role</label>
+    <select asp-for="roleId" class="form-control" asp-items="ViewBag.RoleList"></select>
+
+    <label>Avatar</label>
+    <input asp-for="linkAvatar" class="form-control" />
+
+    <label>OTP</label>
+    <input asp-for="otp" class="form-control" />
+
+    <button class="btn btn-primary mt-3">Save</button>
+
+</form>

@@ -1,28 +1,35 @@
 ﻿@model List<WebApplication1.Models.Region>
-
-@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
 @{
-    ViewData["Title"] = "Region Page";
-    
+    ViewData["Title"] = "Region List";
 }
 <h1>@ViewData["Title"]</h1>
 
-<table class="table">
+<div class="mb-3">
+    <a asp-controller="Region" asp-action="Create" class="btn btn-success">Add New Region</a>
+</div>
+
+<table class="table table-striped">
     <thead>
         <tr>
             <th>Region ID</th>
             <th>Name</th>
+            <th>Actions</th>
         </tr>
     </thead>
     <tbody>
-        @foreach (var region in Model)
-        {
-            <tr>
-                <td>@region.regionId</td>
-                <td>@region.Name</td>
-            </tr>
-        }
+    @foreach (var region in Model)
+    {
+        <tr>
+            <td>@region.regionId</td>
+            <td>@region.Name</td>
+            <td>
+                <a asp-controller="Region" asp-action="Edit" asp-route-id="@region.regionId" class="btn btn-warning btn-sm">Edit</a>
+
+                <form asp-controller="Region" asp-action="DeleteConfirmed" asp-route-id="@region.regionId" method="post" style="display:inline;" onsubmit="return confirm('Are you sure to delete this region?');">
+                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                </form>
+            </td>
+        </tr>
+    }
     </tbody>
 </table>

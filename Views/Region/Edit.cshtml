@@ -1,0 +1,16 @@
+@model WebApplication1.Models.Region
+@{
+    ViewData["Title"] = "Edit Region";
+}
+<h2>@ViewData["Title"]</h2>
+
+<form asp-action="Edit" asp-route-id="@Model.regionId" method="post">
+    <div class="form-group">
+        <label asp-for="Name">Region Name</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-3">Save</button>
+    <a asp-action="Index" class="btn btn-secondary mt-3">Back</a>
+</form>
